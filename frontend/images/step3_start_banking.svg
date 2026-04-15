@@ -1,0 +1,29 @@
+<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <defs>
+    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a855f7;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:0.2" />
+    </linearGradient>
+  </defs>
+  <rect width="300" height="200" rx="16" fill="url(#grad3)"/>
+  
+  <!-- Dashboard Screen -->
+  <rect x="50" y="40" width="140" height="140" rx="8" fill="none" stroke="#a855f7" stroke-width="3"/>
+  
+  <!-- Screen Content - Chart -->
+  <polyline points="65,110 80,80 95,100 110,50 125,70 140,45 155,65" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Balance Display -->
+  <rect x="55" y="50" width="130" height="20" rx="3" fill="#a855f7" opacity="0.15"/>
+  <text x="120" y="62" font-family="Arial" font-size="10" fill="#a855f7" text-anchor="middle" font-weight="bold">₹ 98,500</text>
+  
+  <!-- Growth arrow -->
+  <g transform="translate(210, 90)">
+    <path d="M 0 30 L 0 0" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="0,0 -8,12 8,12" fill="#a855f7"/>
+    
+    <!-- Percentage text -->
+    <text x="0" y="45" font-family="Arial" font-size="12" fill="#a855f7" text-anchor="middle" font-weight="bold">↑ 12%</text>
+  </g>
+</svg>

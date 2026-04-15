@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaPay Bank — Secure Digital Banking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-icon">🏦</span>
+        <span class="logo-text">NovaPay Bank</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="transfer.html">Transfer</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="open-account.html">Open Account</a></li>
+        <!-- <li><a href="admin-dashboard.html" id="adminPanelLink">Admin Panel</a></li> -->
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO (step3 screenshot look) ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">Bank-grade Security 🏛️</div>
+        <h2 class="hero-subtitle">Welcome to NovaPay Bank</h2>
+        <h1 class="hero-title">Banking that<br /><span class="gold-text">works for you</span></h1>
+        <p class="hero-sub">Open an account in minutes. Send money instantly. Manage your finances with confidence —
+          powered by secure, reliable, and seamless transactions.</p>
+        <div class="hero-btns">
+          <a href="open-account.html" class="btn-primary btn-lg">Get Started Free</a>
+          <a href="#services" class="btn-ghost btn-lg">Explore Services ↓</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num" id="s1">₹2,400,000+</span><span
+              class="stat-label">Transactions</span></div>
+          <div class="stat-div"></div>
+          <div class="stat"><span class="stat-num" id="s2">18,000K+</span><span class="stat-label">Customers</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat"><span class="stat-num" id="s3">99.9%</span><span class="stat-label">Uptime</span></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hc-top"><span class="hc-brand-name">NovaPay</span><span class="hc-chip">◈</span></div>
+          <div class="hc-number">4721 •••• •••• 5891</div>
+          <div class="hc-bottom">
+            <div>
+              <div class="hc-lbl">CARD HOLDER</div>
+              <div class="hc-val">Sonu Sharma</div>
+            </div>
+            <div>
+              <div class="hc-lbl">EXPIRES</div>
+              <div class="hc-val">08/28</div>
+            </div>
+            <div class="hc-visa">VISA</div>
+          </div>
+        </div>
+        <img src="images/bank_counter.jpeg" alt="Bank Counter Service" class="hero-img" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES (step4 & banking-pages.html style) ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-tag">WHAT WE OFFER</div>
+        <h2 class="sec-title">Complete Banking<br />Solutions</h2>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card svc-blue" onclick="window.location.href='transfer.html'">
+          <div class="svc-icon"><img src="images/transfer_icon.svg" alt="Transfer" class="svc-icon-img" /></div>
+          <h3>Fund Transfer</h3>
+          <p>Send money instantly to any bank account using account number or IFSC. Real-time debit & credit.</p>
+          <span class="svc-arrow">→</span>
+        </div>
+        <div class="svc-card svc-green">
+          <div class="svc-icon"><img src="images/deposit_icon.svg" alt="Deposit" class="svc-icon-img" /></div>
+          <h3>Deposit</h3>
+          <p>Deposit cash or cheque directly to your savings or current account. Instant balance update.</p>
+          <span class="svc-arrow">→</span>
+        </div>
+        <div class="svc-card svc-purple">
+          <div class="svc-icon"><img src="images/withdrawal_icon.svg" alt="Withdrawal" class="svc-icon-img" /></div>
+          <h3>Withdrawal</h3>
+          <p>Withdraw funds anytime with PIN verification. Daily limit controls keep your money safe.</p>
+          <span class="svc-arrow">→</span>
+        </div>
+        <div class="svc-card svc-gold">
+          <div class="svc-icon"><img src="images/statement_icon.svg" alt="Statement" class="svc-icon-img" /></div>
+          <h3>Statement</h3>
+          <p>Download your bank statement as PDF with running balance, dates, and transaction reference numbers.</p>
+          <span class="svc-arrow">→</span>
+        </div>
+        <div class="svc-card svc-red">
+          <div class="svc-icon"><img src="images/security_icon.svg" alt="Security" class="svc-icon-img" /></div>
+          <h3>OTP Security</h3>
+          <p>Every transaction is protected by a one-time password sent to your registered email. Zero fraud tolerance.
+          </p>
+          <span class="svc-arrow">→</span>
+        </div>
+        <div class="svc-card svc-teal">
+          <div class="svc-icon"><img src="images/dashboard_icon.svg" alt="Dashboard" class="svc-icon-img" /></div>
+          <h3>Dashboard</h3>
+          <p>View all your accounts, recent transactions, spending charts and alerts in one clean dashboard.</p>
+          <span class="svc-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES CARDS with Images (banking-pages.html style step5) ===== -->
+  <section class="img-services" id="about">
+    <div class="container">
+      <h2 class="sec-title gold-text" style="text-align:center;margin-bottom:48px">Our Services</h2>
+      <div class="img-svc-grid">
+        <div class="img-svc-card">
+          <img src="images/bank_counter.jpeg" alt="Open Account" />
+          <h3>Open Account</h3>
+          <p>Create your bank account in 2 minutes</p>
+          <a href="open-account.html" class="btn-svc">Get Started</a>
+        </div>
+        <div class="img-svc-card">
+          <img src="images/fund_transfer_flow.svg" alt="Fund Transfer" />
+          <h3>Fund Transfer</h3>
+          <p>Quick and secure money transfers</p>
+          <a href="transfer.html" class="btn-svc">Transfer Money</a>
+        </div>
+        <div class="img-svc-card">
+          <img src="images/transfer.jpeg" alt="Banking Services" />
+          <h3>Banking Services</h3>
+          <p>Visit our branch for assistance</p>
+          <a href="#" class="btn-svc">Learn More</a>
+        </div>
+        <div class="img-svc-card">
+          <img src="images/calling.jpeg" alt="24/7 Support" />
+          <h3>24/7 Support</h3>
+          <p>Always here to help you</p>
+          <a href="#contact" class="btn-svc">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS 3 STEPS (step6 screenshot) ===== -->
+  <section class="how-it-works">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-tag">HOW IT WORKS</div>
+        <h2 class="sec-title">Three steps to<br />get started</h2>
+      </div>
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-num-big">01</div>
+          <div class="step-img-wrap blue-wrap"><img src="images/step1_open_account.svg" alt="Open Account" /></div>
+          <h3>Open Account</h3>
+          <p>Register online, upload your KYC documents and get your account activated by our staff within 24 hours.</p>
+        </div>
+        <div class="step-arrow-big">→</div>
+        <div class="step-card">
+          <div class="step-num-big">02</div>
+          <div class="step-img-wrap green-wrap"><img src="images/step2_get_card.svg" alt="Get Card" /></div>
+          <h3>Get Your Card</h3>
+          <p>Receive a virtual debit card instantly. Use it for online payments, bill pay, and transfers immediately.
+          </p>
+        </div>
+        <div class="step-arrow-big">→</div>
+        <div class="step-card">
+          <div class="step-num-big">03</div>
+          <div class="step-img-wrap purple-wrap"><img src="images/step3_start_banking.svg" alt="Start Banking" /></div>
+          <h3>Start Banking</h3>
+          <p>Transfer money, check your balance, download statements and manage everything from your dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRANSFER SECTION (step8 screenshot) ===== -->
+  <section class="transfer-sec" id="transfer">
+    <div class="container">
+      <div class="transfer-inner">
+        <div class="transfer-left">
+          <div class="sec-tag light-tag">TRANSFER MONEY</div>
+          <h2 class="sec-title light-title">Send money<br />in seconds</h2>
+          <p class="transfer-desc">Transfer funds between accounts instantly. Every transaction is protected by ACID
+            database transactions — money never disappears, never duplicates.</p>
+          <ul class="transfer-feat">
+            <li>✓ Real-time balance update</li>
+            <li>✓ OTP email confirmation</li>
+            <li>✓ Full transaction history</li>
+            <li>✓ Automatic rollback on failure</li>
+          </ul>
+          <img src="images/transfer.jpeg" alt="Fund Transfer" class="transfer-img" />
+        </div>
+        <div class="transfer-right">
+          <div class="form-card">
+            <h3>Quick Transfer</h3>
+            <div class="fg"><label>FROM ACCOUNT</label>
+              <select class="fi">
+                <option>Savings — ACC 4721 5891</option>
+                <option>Current — ACC 3344 7782</option>
+              </select>
+            </div>
+            <div class="fg"><label>TO ACCOUNT NUMBER</label><input type="text" class="fi"
+                placeholder="Enter 10-digit account no." /></div>
+            <div class="fg"><label>IFSC CODE</label><input type="text" class="fi" placeholder="e.g. NOVA0001234" />
+            </div>
+            <div class="fg"><label>AMOUNT (₹)</label><input type="number" class="fi" placeholder="0.00" /></div>
+            <div class="fg"><label>REMARKS (OPTIONAL)</label><input type="text" class="fi"
+                placeholder="e.g. Rent payment" /></div>
+            <a href="transfer.html" class="btn-primary btn-full">Send Money →</a>
+            <div class="otp-note">🔒 OTP will be sent to your email</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DASHBOARD PREVIEW (step7 screenshot) ===== -->
+  <section class="dash-preview">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-tag">LIVE DEMO</div>
+        <h2 class="sec-title">Your dashboard,<br />simplified</h2>
+      </div>
+      <div class="dash-mock">
+        <div class="dash-side">
+          <div class="dash-logo">◈ NovaPay</div>
+          <ul class="dash-nav-list">
+            <li class="active"><img src="images/dashboard_icon.svg" alt="Dashboard" class="dash-nav-icon" /> Dashboard
+            </li>
+            <li><img src="images/transfer_icon.svg" alt="Transfer" class="dash-nav-icon" /> Transfer</li>
+            <li><img src="images/history_icon.svg" alt="History" class="dash-nav-icon" /> History</li>
+            <li><img src="images/cards_icon.svg" alt="Cards" class="dash-nav-icon" /> Cards</li>
+            <li><img src="images/reports_icon.svg" alt="Reports" class="dash-nav-icon" /> Reports</li>
+            <li><img src="images/settings_icon.svg" alt="Settings" class="dash-nav-icon" /> Settings</li>
+          </ul>
+        </div>
+        <div class="dash-body">
+          <div class="dash-top-row">
+            <div>
+              <div class="dash-greet">Good morning, Sonu 👋</div>
+              <div class="dash-date">Tuesday, 31 March 2026</div>
+            </div>
+            <div class="dash-bell">🔔<span class="bell-dot"></span></div>
+          </div>
+          <div class="dash-bal-row">
+            <div class="bal-card bc1">
+              <div class="bc-lbl">TOTAL BALANCE</div>
+              <div class="bc-amt">₹1,24,850.00</div>
+              <div class="bc-up">↑ +₹2,400 this month</div>
+            </div>
+            <div class="bal-card bc2">
+              <div class="bc-lbl">SAVINGS ACCOUNT</div>
+              <div class="bc-amt">₹98,500.00</div>
+              <div class="bc-sub">ACC •••• 5891</div>
+            </div>
+            <div class="bal-card bc3">
+              <div class="bc-lbl">CURRENT ACCOUNT</div>
+              <div class="bc-amt">₹26,350.00</div>
+              <div class="bc-sub">ACC •••• 7782</div>
+            </div>
+          </div>
+          <div class="txn-list">
+            <div class="txn-hdr">Recent Transactions</div>
+            <div class="txn-row cr"><span class="txn-ic cr-ic">↓</span>
+              <div class="txn-inf">
+                <div class="txn-nm">Salary Credit</div>
+                <div class="txn-dt">31 Mar 2026</div>
+              </div><span class="txn-amt cr-amt">+₹45,000</span>
+            </div>
+            <div class="txn-row db"><span class="txn-ic db-ic">↑</span>
+              <div class="txn-inf">
+                <div class="txn-nm">Rent Transfer</div>
+                <div class="txn-dt">30 Mar 2026</div>
+              </div><span class="txn-amt db-amt">-₹12,000</span>
+            </div>
+            <div class="txn-row db"><span class="txn-ic db-ic">↑</span>
+              <div class="txn-inf">
+                <div class="txn-nm">Electricity Bill</div>
+                <div class="txn-dt">28 Mar 2026</div>
+              </div><span class="txn-amt db-amt">-₹1,450</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT / SUPPORT (step9 screenshot) ===== -->
+  <section class="contact-sec" id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-left">
+          <div class="sec-tag">SUPPORT</div>
+          <h2 class="sec-title">We're here<br />24/7 for you</h2>
+          <p>Our banking support team is always ready to help with account issues, disputes, and queries.</p>
+          <div class="calling-card">
+            <img src="images/calling.jpeg" alt="Support" class="calling-img" />
+            <div class="calling-txt">
+              <div class="calling-big">24/7</div>
+              <div class="calling-sub">Always Here</div>
+            </div>
+          </div>
+          <div class="contact-info">
+            <div class="ci">☎ 1800-NOVA-BANK</div>
+            <div class="ci">✉ support@novapay.bank</div>
+            <div class="ci">● 24/7 Available</div>
+          </div>
+        </div>
+        <div class="contact-right">
+          <div class="form-card">
+            <h3>Send us a message</h3>
+            <div class="fg"><label>YOUR NAME</label><input type="text" class="fi" placeholder="Full name" /></div>
+            <div class="fg"><label>EMAIL</label><input type="email" class="fi" placeholder="you@email.com" /></div>
+            <div class="fg"><label>SUBJECT</label>
+              <select class="fi">
+                <option>Account Issue</option>
+                <option>Transaction Dispute</option>
+                <option>Card Problem</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="fg"><label>MESSAGE</label><textarea class="fi" rows="4"
+                placeholder="Describe your issue..."></textarea></div>
+            <button class="btn-primary btn-full" onclick="submitContact()">Send Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <span style="font-size:22px">🏦</span>
+            <span style="font-family:'Playfair Display',serif;font-size:20px;color:#c9a84c">NovaPay Bank</span>
+          </div>
+          <p>A robust banking platform designed to provide secure, reliable, and efficient financial services for all
+            users.</p>
+        </div>
+        <div class="footer-links">
+          <div class="fl-col">
+            <h4>Services</h4><a href="transfer.html">Transfer</a><a href="#">Deposits</a><a href="#">Loans</a><a
+              href="#">Cards</a>
+          </div>
+          <div class="fl-col">
+            <h4>Account</h4><a href="login.html">Login</a><a href="open-account.html">Register</a><a
+              href="dashboard.html">Dashboard</a><a href="admin-dashboard.html" id="adminPanelLinkFooter">Admin</a>
+          </div>
+          <div class="fl-col">
+            <h4>Support</h4><a href="#contact">Contact</a><a href="#">FAQ</a><a href="#">Security</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 NovaPay Bank · DBMS Project · Node.js + MySQL</span>
+        <span>Built for Academic Presentation</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaPay Bank — Login</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="auth-page">
+
+  <div class="auth-split">
+    <!-- LEFT — Bank of Spain image -->
+    <div class="auth-left">
+      <img src="images/bank_building.png" alt="NovaPay Bank Building" class="bank-bg-img" />
+      <div class="auth-left-overlay">
+        <div class="auth-brand">
+          <span style="font-size:32px">🏦</span>
+          <span class="auth-brand-name">NovaPay Bank</span>
+        </div>
+        <h2 class="auth-tagline">Secure Banking<br />You Can Trust</h2>
+        <p class="auth-tagline-sub">ACID-safe transactions. Bank-grade security.<br />Your money, always protected.</p>
+        <div class="auth-stats-row">
+          <div class="auth-stat">
+            <div class="as-num">18K+</div>
+            <div class="as-lbl">Customers</div>
+          </div>
+          <div class="auth-stat">
+            <div class="as-num">₹2.4M+</div>
+            <div class="as-lbl">Transactions</div>
+          </div>
+          <div class="auth-stat">
+            <div class="as-num">99.9%</div>
+            <div class="as-lbl">Uptime</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT — Login Form -->
+    <div class="auth-right">
+      <div class="auth-form-wrap">
+        <a href="index.html" class="back-link">← Back to Home</a>
+        <div class="auth-logo">🏦 NovaPay</div>
+        <h2 class="auth-form-title">Welcome back</h2>
+        <p class="auth-form-sub">Sign in to your account</p>
+
+        <div class="fg">
+          <label>ACCOUNT NUMBER / EMAIL</label>
+          <input type="text" class="fi" id="loginId" placeholder="Enter account no. or email" />
+        </div>
+        <div class="fg">
+          <label>PASSWORD</label>
+          <input type="password" class="fi" id="loginPass" placeholder="••••••••" />
+        </div>
+        <div class="fg-row">
+          <label class="checkbox-wrap"><input type="checkbox" /> Remember me</label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+        <button class="btn-primary btn-full" onclick="handleLogin()">Login →</button>
+        <div class="auth-switch">Don't have an account? <a href="open-account.html">Register here</a></div>
+        <div class="auth-switch" style="margin-top:8px">Admin? <a href="#" id="adminPanelLinkLogin">Admin Panel →</a>
+        </div>
+
+        <!-- Admin Panel Modal -->
+        <div id="adminModal" class="modal"
+          style="display:none; position:fixed; z-index:1000; left:0; top:0; width:100vw; height:100vh; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+          <div
+            style="background:#181c24; padding:32px 28px; border-radius:12px; min-width:320px; max-width:90vw; box-shadow:0 8px 32px #0008; position:relative;">
+            <span id="closeAdminModal"
+              style="position:absolute;top:10px;right:18px;font-size:22px;cursor:pointer;">&times;</span>
+            <h3 style="margin-bottom:18px; color:#ffd700;">Admin Login</h3>
+            <div class="fg">
+              <label>EMAIL</label>
+              <input type="text" class="fi" id="adminLoginId" value="admin@novapay.com" readonly />
+            </div>
+            <div class="fg">
+              <label>PASSWORD</label>
+              <input type="password" class="fi" id="adminLoginPass" value="demo123" readonly />
+            </div>
+            <button class="btn-primary btn-full" id="adminLoginBtn">Login as Admin →</button>
+          </div>
+        </div>
+
+        <div class="demo-box">
+          <div class="demo-title">Demo Credentials</div>
+          <div class="demo-row"><span>Customer:</span> <span>arjun@email.com / de*****3</span></div>
+          <div class="demo-row"><span>Admin:</span> <span>admin@novapay.com / de*****3</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+
+</html>

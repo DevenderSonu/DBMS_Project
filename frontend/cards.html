@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaPay — My Cards</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body class="cards-page">
+    <div class="cards-layout">
+        <aside class="sidebar">
+            <div class="sb-logo"><span style="font-size:2rem;">🏦</span> <span
+                    style="font-size:1.3rem;font-weight:700;letter-spacing:1px;">NovaPay</span></div>
+            <ul class="sb-nav">
+                <li onclick="window.location.href='dashboard.html'">⊞ Dashboard</li>
+                <li onclick="window.location.href='transfer.html'">⇄ Transfer</li>
+                <li onclick="window.location.href='dashboard.html#history'">📄 History</li>
+                <li class="active">💳 Cards</li>
+                <li onclick="window.location.href='loan.html'">🏦 Loans</li>
+                <li onclick="window.location.href='dashboard.html#reports'">📊 Reports</li>
+                <li onclick="window.location.href='dashboard.html#settings'">⚙ Settings</li>
+            </ul>
+            <button class="sb-logout" onclick="logout()">🔒 Logout</button>
+        </aside>
+        <main class="cards-main">
+            <div class="section-box card-square"
+                style="width:400px;height:400px;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:40px auto;background:#181c24;border-radius:18px;box-shadow:0 4px 32px #0003;padding:32px 28px;">
+                <div class="sb-header" style="text-align:center;margin-bottom:18px;">
+                    <h3 style="font-size:1.4rem;color:#ffd700;">💳 Apply for a Card</h3>
+                </div>
+                <form id="cardForm" class="card-form" onsubmit="return false;" style="width:100%;">
+                    <div class="fg">
+                        <label>Account Number</label>
+                        <select id="cardAccountSelect" class="fi"></select>
+                    </div>
+                    <div class="fg">
+                        <label>Card Type</label>
+                        <select id="cardType" class="fi">
+                            <option value="debit">Debit</option>
+                            <option value="credit">Credit</option>
+                            <option value="virtual">Virtual</option>
+                        </select>
+                    </div>
+                    <div class="fg">
+                        <label>Card Holder</label>
+                        <input type="text" class="fi" id="cardHolder" />
+                    </div>
+                    <button class="btn-primary" id="applyCardBtn" type="submit">Apply Card</button>
+                </form>
+                <div id="cardMsg" style="margin-top:12px;color:#22c55e;font-weight:600;"></div>
+            </div>
+            <div id="myCardsList" style="margin:40px auto;max-width:600px;"></div>
+        </main>
+    </div>
+    <script src="cards.js"></script>
+</body>
+
+</html>

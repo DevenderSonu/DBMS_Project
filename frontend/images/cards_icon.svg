@@ -1,0 +1,24 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="95" fill="#a855f7" opacity="0.1" stroke="#a855f7" stroke-width="2"/>
+
+  <!-- Card body -->
+  <rect x="38" y="72" width="124" height="80" rx="10" fill="none" stroke="#a855f7" stroke-width="5"/>
+
+  <!-- Magnetic stripe -->
+  <rect x="38" y="90" width="124" height="18" fill="#a855f7" opacity="0.25"/>
+
+  <!-- Chip -->
+  <rect x="54" y="108" width="22" height="16" rx="3" fill="none" stroke="#a855f7" stroke-width="3"/>
+  <line x1="65" y1="108" x2="65" y2="124" stroke="#a855f7" stroke-width="2"/>
+  <line x1="54" y1="116" x2="76" y2="116" stroke="#a855f7" stroke-width="2"/>
+
+  <!-- Card number dots -->
+  <circle cx="92" cy="128" r="3" fill="#a855f7"/>
+  <circle cx="102" cy="128" r="3" fill="#a855f7"/>
+  <circle cx="112" cy="128" r="3" fill="#a855f7"/>
+  <circle cx="122" cy="128" r="3" fill="#a855f7"/>
+
+  <!-- Diamond logo top right -->
+  <polygon points="148,80 158,90 148,100 138,90" fill="none" stroke="#a855f7" stroke-width="3"/>
+</svg>

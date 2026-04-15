@@ -1,0 +1,21 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="95" fill="#14b8a6" opacity="0.1" stroke="#14b8a6" stroke-width="2"/>
+
+  <!-- Axes -->
+  <line x1="50" y1="145" x2="155" y2="145" stroke="#14b8a6" stroke-width="4" stroke-linecap="round"/>
+  <line x1="50" y1="55" x2="50" y2="145" stroke="#14b8a6" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Bar 1 -->
+  <rect x="62" y="115" width="20" height="30" rx="3" fill="#14b8a6" opacity="0.4" stroke="#14b8a6" stroke-width="2"/>
+  <!-- Bar 2 -->
+  <rect x="90" y="90" width="20" height="55" rx="3" fill="#14b8a6" opacity="0.4" stroke="#14b8a6" stroke-width="2"/>
+  <!-- Bar 3 -->
+  <rect x="118" y="70" width="20" height="75" rx="3" fill="#14b8a6" opacity="0.4" stroke="#14b8a6" stroke-width="2"/>
+
+  <!-- Trend line -->
+  <polyline points="72,112 100,87 128,67" fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Trend dot -->
+  <circle cx="128" cy="67" r="5" fill="#14b8a6"/>
+</svg>

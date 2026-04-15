@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaPay — Apply for Loan</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body class="loan-page">
+    <div class="loan-layout">
+        <aside class="sidebar">
+            <div class="sb-logo" style="margin-bottom: 24px;">
+                <span style="font-size:2rem;">🏦</span> <span
+                    style="font-size:1.3rem;font-weight:700;letter-spacing:1px;">NovaPay</span>
+            </div>
+            <ul class="sb-nav">
+                <li onclick="window.location.href='dashboard.html'">⊞ Dashboard</li>
+                <li onclick="window.location.href='transfer.html'">⇄ Transfer</li>
+                <li onclick="window.location.href='dashboard.html#history'">📄 History</li>
+                <li onclick="window.location.href='dashboard.html#cards'">💳 Cards</li>
+                <li class="active">🏦 Loans</li>
+                <li onclick="window.location.href='dashboard.html#reports'">📊 Reports</li>
+                <li onclick="window.location.href='dashboard.html#settings'">⚙ Settings</li>
+            </ul>
+            <button class="sb-logout" onclick="logout()">🔒 Logout</button>
+        </aside>
+        <main class="loan-main">
+            <div class="loan-header">
+                <h1>Take Loan within Few Days</h1>
+                <p>Get your loan approved quickly and easily with NovaPay!</p>
+            </div>
+            <div class="loan-workflow" style="margin:40px 0 32px 0;text-align:center;">
+                <h2 style="font-size:1.5rem;color:#fff;margin-bottom:18px;">How Loan Approval Works</h2>
+                <div class="workflow-steps" style="display:flex;justify-content:center;gap:36px;flex-wrap:wrap;">
+                    <div class="step" style="display:flex;flex-direction:column;align-items:center;">
+                        <img src="images/loan-login.png" alt="Login"
+                            style="width:70px;height:70px;border-radius:16px;box-shadow:0 2px 12px #0002;" />
+                        <div style="margin-top:10px;color:#ffd700;font-weight:600;">Login to Account</div>
+                    </div>
+                    <div class="step" style="display:flex;flex-direction:column;align-items:center;">
+                        <img src="images/loan-apply.png" alt="Apply"
+                            style="width:70px;height:70px;border-radius:16px;box-shadow:0 2px 12px #0002;" />
+                        <div style="margin-top:10px;color:#ffd700;font-weight:600;">Fill Loan Details</div>
+                    </div>
+                    <div class="step" style="display:flex;flex-direction:column;align-items:center;">
+                        <img src="images/loan-manager.png" alt="Manager Approval"
+                            style="width:70px;height:70px;border-radius:16px;box-shadow:0 2px 12px #0002;" />
+                        <div style="margin-top:10px;color:#ffd700;font-weight:600;">Branch Manager Approval</div>
+                    </div>
+                    <div class="step" style="display:flex;flex-direction:column;align-items:center;">
+                        <img src="images/loan-disburse.png" alt="Disbursement"
+                            style="width:70px;height:70px;border-radius:16px;box-shadow:0 2px 12px #0002;" />
+                        <div style="margin-top:10px;color:#ffd700;font-weight:600;">Loan Disbursed</div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-box loan-square"
+                style="width:400px;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:0 auto 32px auto;background:#181c24;border-radius:18px;box-shadow:0 4px 32px #0003;padding:32px 28px;">
+                <div class="sb-header" style="text-align:center;margin-bottom:18px;">
+                    <h3 style="font-size:1.4rem;color:#ffd700;">🏦 Apply for a Loan</h3>
+                </div>
+                <form id="loanForm" class="loan-form" onsubmit="return false;" style="width:100%;">
+                    <div class="fg">
+                        <label>Account Number</label>
+                        <select id="loanAccountSelect" class="fi"></select>
+                    </div>
+                    <div class="fg">
+                        <label>IFSC Code</label>
+                        <input type="text" class="fi" id="loanIfsc" value="NOVA0001234" readonly />
+                    </div>
+                    <div class="fg">
+                        <label>Loan Type</label>
+                        <select id="loanType" class="fi">
+                            <option value="personal">Personal (up to ₹10,00,000)</option>
+                            <option value="home">Home (up to ₹10,00,000)</option>
+                            <option value="vehicle">Vehicle (up to ₹5,00,000)</option>
+                            <option value="education">Education (up to ₹8,00,000)</option>
+                        </select>
+                    </div>
+                    <div class="fg">
+                        <label>Amount (₹)</label>
+                        <input type="number" class="fi" id="loanAmount" min="10000" step="1000" required />
+                    </div>
+                    <div class="fg">
+                        <label>Tenure (months)</label>
+                        <input type="number" class="fi" id="loanTenure" min="6" max="120" value="12" required />
+                    </div>
+                    <div class="fg">
+                        <label>Interest Rate (%)</label>
+                        <input type="text" class="fi" id="loanInterest" readonly />
+                    </div>
+                    <div class="fg">
+                        <label>Estimated EMI (₹)</label>
+                        <input type="text" class="fi" id="loanEmi" readonly />
+                    </div>
+                    <button class="btn-primary" id="applyLoanBtn" type="submit"
+                        style="width:100%;margin-top:10px;font-size:1.1rem;">Apply Loan</button>
+                </form>
+                <div id="loanMsg" style="margin-bottom:16px;color:#22c55e;font-weight:600;text-align:center;"></div>
+                <div class="sb-header" style="text-align:center;margin-top:24px;">
+                    <h3 style="font-size:1.1rem;color:#ffd700;">My Loans</h3>
+                </div>
+                <div id="myLoansList"></div>
+            </div>

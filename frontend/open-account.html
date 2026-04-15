@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaPay Bank — Open Account</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="open-acct-page">
+
+  <div id="accountNumberBox" class="account-box" style="display:none;">
+    🎉 Your account number is <span id="generatedAccNo"></span>
+  </div>
+  <style>
+    .account-box {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: #0f172a;
+      color: #22c55e;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      font-size: 18px;
+    }
+  </style>
+
+  <nav class="sub-nav">
+    <div class="nav-inner">
+      <div class="nav-logo"><span class="logo-icon">🏦</span><span class="logo-text">NovaPay Bank</span></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#services">Services</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="open-acct-layout">
+    <!-- LEFT -->
+    <div class="open-acct-left">
+      <a href="index.html" class="back-btn">← Back</a>
+      <div class="open-acct-img-card">
+        <img src="images/bank_counter.jpeg" alt="Bank Counter" class="oa-img" />
+        <div class="oa-img-caption">
+          <div class="oa-img-title">Create Your Account</div>
+          <div class="oa-img-sub">Join NovaPay in 2 minutes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT — Registration Form -->
+    <div class="open-acct-right">
+      <div class="open-acct-form">
+        <div class="oa-icon">🏦</div>
+        <h2 class="oa-title">Open Account</h2>
+        <p class="oa-sub">Join NovaPay Banking in 2 minutes</p>
+
+        <div class="form-row-2">
+          <div class="fg"><label>First Name</label><input type="text" class="fi" id="reg_first"
+              placeholder="Enter first name" /></div>
+          <div class="fg"><label>Last Name</label><input type="text" class="fi" id="reg_last"
+              placeholder="Enter last name" /></div>
+        </div>
+        <div class="fg"><label>Email Address</label><input type="email" class="fi" id="reg_email"
+            placeholder="Enter your email" /></div>
+        <div class="fg"><label>Phone Number</label><input type="tel" class="fi" id="reg_phone"
+            placeholder="Enter phone number" /></div>
+        <div class="fg">
+          <label>Account Type</label>
+          <select class="fi" id="reg_type">
+            <option value="">Select account type</option>
+            <option value="Savings">Savings Account</option>
+            <option value="Current">Current Account</option>
+            <option value="Fixed Deposit">Fixed Deposit</option>
+          </select>
+        </div>
+
+        <div class="fg"><label>IFSC Code</label><input type="text" class="fi" id="reg_ifsc" value="NOVA0001234"
+            readonly /></div>
+        <div class="fg"><label>Transaction PIN</label><input type="password" class="fi" id="reg_pin"
+            placeholder="Enter 4-digit PIN" maxlength="4" /></div>
+
+        <div class="fg"><label>Password</label><input type="password" class="fi" id="reg_pass"
+            placeholder="Create a strong password" /></div>
+        <div class="fg"><label>Confirm Password</label><input type="password" class="fi" id="reg_cpass"
+            placeholder="Confirm your password" /></div>
+
+        <button class="btn-primary btn-full" onclick="handleRegister()">Create Account →</button>
+        <div id="regAccountInfo" style="display:none;margin-top:16px;text-align:center;"></div>
+        <div class="auth-switch">Already have an account? <a href="login.html">Login Here</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+
+</html>

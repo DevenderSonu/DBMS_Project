@@ -1,0 +1,78 @@
+<svg viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg">
+  <!-- Black background -->
+  <rect width="1280" height="640" fill="#000000"/>
+  
+  <!-- Left Hand with Card -->
+  <g id="left-hand-card">
+    <!-- Sleeve -->
+    <rect x="5" y="290" width="80" height="110" fill="#4a7c9e" rx="5"/>
+    <rect x="70" y="280" width="40" height="130" fill="#b3d9e8" rx="3"/>
+    
+    <!-- Hand -->
+    <ellipse cx="140" cy="360" rx="55" ry="70" fill="#f4a460"/>
+    <circle cx="105" cy="330" r="18" fill="#f4a460"/>
+    <circle cx="110" cy="320" r="16" fill="#f4a460"/>
+    <circle cx="119" cy="318" r="15" fill="#f4a460"/>
+    <circle cx="130" cy="322" r="14" fill="#f4a460"/>
+    
+    <!-- Card in hand -->
+    <rect x="85" y="390" width="100" height="65" fill="#f4d454" rx="3" transform="rotate(-25 135 422)"/>
+    <rect x="88" y="393" width="94" height="20" fill="#1a1a2e" rx="2" transform="rotate(-25 135 422)"/>
+    <circle cx="120" cy="420" r="8" fill="#f4a460" transform="rotate(-25 135 422)"/>
+  </g>
+  
+  <!-- Dashed arrow line in middle -->
+  <g id="arrow-line">
+    <line x1="380" y1="80" x2="900" y2="80" stroke="#7fb069" stroke-width="20" stroke-dasharray="30,40" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Money bills floating -->
+  <g id="money-bills">
+    <!-- Bill 1 (top) -->
+    <rect x="650" y="100" width="160" height="100" fill="#a4d65e" rx="8" transform="rotate(15 730 150)"/>
+    <circle cx="730" cy="150" r="35" fill="none" stroke="#7fb069" stroke-width="4"/>
+    <text x="720" y="160" font-size="40" font-weight="bold" fill="#7fb069">₹</text>
+    
+    <!-- Bill 2 (middle) -->
+    <rect x="750" y="200" width="160" height="100" fill="#b8e07d" rx="8" transform="rotate(5 830 250)"/>
+    <circle cx="830" cy="250" r="35" fill="none" stroke="#7fb069" stroke-width="4"/>
+    <text x="820" y="260" font-size="40" font-weight="bold" fill="#7fb069">₹</text>
+    
+    <!-- Bill 3 (bottom-right) -->
+    <rect x="820" y="320" width="160" height="100" fill="#a4d65e" rx="8" transform="rotate(-8 900 370)"/>
+    <circle cx="900" cy="370" r="35" fill="none" stroke="#7fb069" stroke-width="4"/>
+    <text x="890" y="380" font-size="40" font-weight="bold" fill="#7fb069">₹</text>
+  </g>
+  
+  <!-- Mobile/Device receiving money -->
+  <g id="receiving-device">
+    <!-- Phone bottom -->
+    <rect x="780" y="420" width="140" height="180" fill="#2a3f5f" rx="8"/>
+    <!-- Phone screen -->
+    <rect x="800" y="445" width="100" height="130" fill="#4a6fa5" rx="5"/>
+    <!-- Money stack on phone -->
+    <rect x="770" y="360" width="130" height="50" fill="#a4d65e" rx="4"/>
+    <rect x="775" y="350" width="120" height="50" fill="#b8e07d" rx="4"/>
+    <rect x="780" y="340" width="110" height="50" fill="#a4d65e" rx="4"/>
+    <circle cx="835" cy="380" r="30" fill="none" stroke="#7fb069" stroke-width="3"/>
+    <text x="825" y="390" font-size="30" font-weight="bold" fill="#7fb069">₹</text>
+  </g>
+  
+  <!-- Right Hand with Thumbs Up -->
+  <g id="right-hand-thumbs">
+    <!-- Sleeve -->
+    <rect x="1195" y="290" width="80" height="110" fill="#4a7c9e" rx="5"/>
+    <rect x="1165" y="280" width="40" height="130" fill="#b3d9e8" rx="3"/>
+    
+    <!-- Watch/Band -->
+    <rect x="1140" y="320" width="60" height="50" fill="#e8f0f8" rx="5"/>
+    <circle cx="1170" cy="345" r="12" fill="#f0f0f0"/>
+    
+    <!-- Thumb -->
+    <ellipse cx="1150" cy="260" rx="28" ry="50" fill="#f4a460" transform="rotate(-45 1150 260)"/>
+    
+    <!-- Hand -->
+    <path d="M 1180 400 Q 1200 350 1210 280 L 1220 250 L 1230 280 Q 1240 350 1230 420 Z" fill="#f4a460"/>
+    <circle cx="1225" cy="230" r="20" fill="#f4a460"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="95" fill="#e8c97a" opacity="0.1" stroke="#e8c97a" stroke-width="2"/>
+
+  <!-- Gear outer ring with teeth -->
+  <path d="
+    M100 55 L108 62 L118 60 L122 70 L132 72 L132 82 L140 88 L138 98 L145 105 L140 114
+    L145 123 L138 130 L140 140 L130 142 L126 152 L116 150 L108 156 L100 152
+    L92 156 L84 150 L74 152 L70 142 L60 140 L62 130 L55 123 L60 114
+    L55 105 L62 98 L60 88 L68 82 L68 72 L78 70 L82 60 L92 62 Z
+  " fill="none" stroke="#e8c97a" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Inner circle cutout -->
+  <circle cx="100" cy="105" r="24" fill="none" stroke="#e8c97a" stroke-width="5"/>
+
+  <!-- Center dot -->
+  <circle cx="100" cy="105" r="6" fill="#e8c97a"/>
+</svg>

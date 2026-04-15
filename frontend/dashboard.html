@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaPay Bank — Dashboard</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="dashboard-page">
+
+  <div class="dash-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sb-logo">🏦 <span>NovaPay</span><br /><small>Customer Panel</small></div>
+      <ul class="sb-nav">
+        <li class="active" onclick="showSection('overview')">⊞ Dashboard</li>
+        <li onclick="window.location.href='transfer.html'">⇄ Transfer</li>
+        <li onclick="showSection('history')">📄 History</li>
+        <li onclick="showSection('cards')">💳 Cards</li>
+        <li onclick="window.location.href='loan.html'">🏦 Loans</li>
+        <li onclick="showSection('reports')">📊 Reports</li>
+        <li onclick="showSection('settings')">⚙ Settings</li>
+      </ul>
+      <button class="sb-logout" onclick="logout()">🔒 Logout</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dash-main">
+      <!-- HEADER -->
+      <div class="dash-header">
+        <div>
+          <div class="dh-greet" id="dashboardGreet">Good morning!</div>
+          <div class="dh-date" id="currentDate"></div>
+          <div id="dashboardAccNoBox" style="display:none;margin-top:8px;font-size:17px;color:#22c55e;font-weight:600;">
+            Account No: <span id="dashboardAccNo"></span></div>
+        </div>
+        <div class="dh-right">
+          <div class="dh-bell">🔔<span class="bell-dot"></span></div>
+          <div class="dh-user" id="userInitials">--</div>
+          <button class="btn-sm" style="margin-left:16px" onclick="setTransactionPin()">Set/Change PIN</button>
+        </div>
+      </div>
+      <script>
+        // Fetch and show account number after login
+        document.addEventListener('DOMContentLoaded', () => {
+          const token = localStorage.getItem('token');
+          fetch('/api/accounts/my', {
+            headers: { 'Authorization': 'Bearer ' + (token || '') }
+          })
+            .then(r => r.json())
+            .then(data => {
+              if (data.success && data.accounts && data.accounts.length > 0) {
+                const accNo = data.accounts[0].account_number;
+                const accBox = document.getElementById('dashboardAccNoBox');
+                const accSpan = document.getElementById('dashboardAccNo');
+                if (accBox && accSpan) {
+                  accSpan.textContent = accNo;
+                  accBox.style.display = 'block';
+                }
+              }
+            });
+        });
+      </script>
+
+      <!-- OVERVIEW SECTION -->
+      <div id="sec-overview" class="dash-section active">
+        <!-- Balance Cards -->
+        <div class="bal-grid">
+          <div class="bal-c bc1">
+            <div class="bc-label">Total Balance</div>
+            <div class="bc-amount">--</div>
+            <div class="bc-change">&nbsp;</div>
+          </div>
+          <div class="bal-c bc2">
+            <div class="bc-label">Savings Account</div>
+            <div class="bc-amount">--</div>
+            <div class="bc-change">&nbsp;</div>
+          </div>
+          <div class="bal-c bc3">
+            <div class="bc-label">Current Account</div>
+            <div class="bc-amount">--</div>
+            <div class="bc-change">&nbsp;</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <a href="transfer.html" class="qa-btn">⇄ Transfer Money</a>
+          <button class="qa-btn" onclick="showSection('history')">📄 View History</button>
+          <button class="qa-btn" onclick="showSection('cards')">💳 My Cards</button>
+          <button class="qa-btn" onclick="showSection('reports')">📊 Reports</button>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="section-box">
+          <div class="sb-header">
+            <h3>Recent Transactions</h3><a href="#" onclick="showSection('history')">View all →</a>
+          </div>
+          <table class="txn-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Transactions will be rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- HISTORY SECTION -->
+      <div id="sec-history" class="dash-section">
+        <div class="section-box">
+          <div class="sb-header">
+            <h3>📄 Full Transaction History</h3>
+          </div>
+          <div class="txn-filter" style="margin-bottom:16px"><input type="text" class="fi"
+              placeholder="Search transactions..." style="max-width:320px" /></div>
+          <table class="txn-table">
+            <thead>
+              <tr>
+                <th>Ref No.</th>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Balance After</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>NOVA0001</td>
+                <td>Salary Credit</td>
+                <td>31 Mar 2026</td>
+                <td><span class="badge cr-badge">Credit</span></td>
+                <td class="cr-amt">+₹45,000</td>
+                <td>₹1,24,850</td>
+                <td><span class="status-badge success">Success</span></td>
+              </tr>
+              <tr>
+                <td>NOVA0002</td>
+                <td>Rent Transfer</td>
+                <td>30 Mar 2026</td>
+                <td><span class="badge db-badge">Debit</span></td>
+                <td class="db-amt">-₹12,000</td>
+                <td>₹79,850</td>
+                <td><span class="status-badge success">Success</span></td>
+              </tr>
+              <tr>
+                <td>NOVA0003</td>
+                <td>Electricity Bill</td>
+                <td>28 Mar 2026</td>
+                <td><span class="badge db-badge">Debit</span></td>
+                <td class="db-amt">-₹1,450</td>
+                <td>₹91,850</td>
+                <td><span class="status-badge success">Success</span></td>
+              </tr>
+              <tr>
+                <td>NOVA0004</td>
+                <td>UPI Received</td>
+                <td>27 Mar 2026</td>
+                <td><span class="badge cr-badge">Credit</span></td>
+                <td class="cr-amt">+₹5,000</td>
+                <td>₹93,300</td>
+                <td><span class="status-badge success">Success</span></td>
+              </tr>
+              <tr>
+                <td>NOVA0005</td>
+                <td>Mobile Recharge</td>
+                <td>25 Mar 2026</td>
+                <td><span class="badge db-badge">Debit</span></td>
+                <td class="db-amt">-₹299</td>
+                <td>₹88,300</td>
+                <td><span class="status-badge success">Success</span></td>
+              </tr>
+              <tr>
+                <td>NOVA0006</td>
+                <td>Internet Bill</td>
+                <td>24 Mar 2026</td>
+                <td><span class="badge db-badge">Debit</span></td>
+                <td class="db-amt">-₹800</td>
+                <td>₹88,599</td>
+                <td><span class="status-badge failed">Failed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CARDS SECTION -->
+      <div id="sec-cards" class="dash-section">
+        <div class="section-box">
+          <div class="sb-header">
+            <h3>💳 My Cards</h3>
+          </div>
+          <div class="cards-grid">
+            <div class="virtual-card">
+              <div class="vc-top"><span>NovaPay</span><span>◈</span></div>
+              <div class="vc-num">4721 •••• •••• 5891</div>
+              <div class="vc-bot">
+                <div>
+                  <div class="vc-lbl">CARD HOLDER</div>
+                  <div class="vc-val" id="cardHolderName">Card Holder</div>
+                </div>
+                <div>
+                  <div class="vc-lbl">EXPIRES</div>
+                  <div class="vc-val">08/28</div>
+                </div>
+                <div class="vc-visa">VISA</div>
+              </div>
+              <div class="vc-status active-card">● Active</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPORTS SECTION -->
+      <div id="sec-reports" class="dash-section">
+        <div class="section-box">
+          <div class="sb-header">
+            <h3>📊 Monthly Reports</h3>
+          </div>
+          <div class="reports-stats">
+            <div class="rs-card">
+              <div class="rs-label">Total Credits (March)</div>
+              <div class="rs-val cr-amt">+₹50,000</div>
+            </div>
+            <div class="rs-card">
+              <div class="rs-label">Total Debits (March)</div>
+              <div class="rs-val db-amt">-₹15,549</div>
+            </div>
+            <div class="rs-card">
+              <div class="rs-label">Net Balance Change</div>
+              <div class="rs-val cr-amt">+₹34,451</div>
+            </div>
+            <div class="rs-card">
+              <div class="rs-label">Total Transactions</div>
+              <div class="rs-val">6</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS SECTION -->
+      <div id="sec-settings" class="dash-section">
+        <div class="section-box">
+          <div class="sb-header">
+            <h3>⚙ Account Settings</h3>
+          </div>
+          <div class="settings-form">
+            <div class="fg"><label>FULL NAME</label><input type="text" class="fi" id="settingsName" value="" /></div>
+            <div class="fg"><label>EMAIL</label><input type="email" class="fi" id="settingsEmail" value="" /></div>
+            <div class="fg"><label>PHONE</label><input type="tel" class="fi" id="settingsPhone" value="" /></div>
+            <div class="fg"><label>CHANGE PASSWORD</label><input type="password" class="fi"
+                placeholder="New password" /></div>
+            <button class="btn-primary" onclick="showToast('Settings saved successfully!','success')">Save
+              Changes</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+  <script>
+    // Set current date
+    document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    // Get user from localStorage
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    // Set dynamic greeting
+    if (user && user.name) {
+      const firstName = user.name.split(' ')[0];
+      document.getElementById('dashboardGreet').textContent = `Good morning, ${firstName}👋`;
+    } else {
+      document.getElementById('dashboardGreet').textContent = 'Good morning!';
+    }
+    // Set user initials in top right
+    if (user && user.name) {
+      const names = user.name.trim().split(' ');
+      let initials = names[0][0] || '';
+      if (names.length > 1) initials += names[names.length - 1][0] || '';
+      document.getElementById('userInitials').textContent = initials.toUpperCase();
+    }
+    // Set cardholder name
+    if (user && user.name && document.getElementById('cardHolderName')) {
+      document.getElementById('cardHolderName').textContent = user.name;
+    }
+    // Set settings fields
+    if (user) {
+      if (document.getElementById('settingsName')) document.getElementById('settingsName').value = user.name || '';
+      if (document.getElementById('settingsEmail')) document.getElementById('settingsEmail').value = user.email || '';
+      if (document.getElementById('settingsPhone')) document.getElementById('settingsPhone').value = user.phone || '';
+    }
+
+    // Show correct account number for demo users
+    document.addEventListener('DOMContentLoaded', () => {
+      const accBox = document.getElementById('dashboardAccNoBox');
+      const accSpan = document.getElementById('dashboardAccNo');
+      // If demoAccountNumber is set in localStorage, use it
+      const demoAccNo = localStorage.getItem('demoAccountNumber');
+      if (demoAccNo && accBox && accSpan) {
+        accSpan.textContent = demoAccNo;
+        accBox.style.display = 'block';
+      }
+    });
+
+    function showSection(id) {
+      document.querySelectorAll('.dash-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.sb-nav li').forEach(l => l.classList.remove('active'));
+      document.getElementById('sec-' + id).classList.add('active');
+    }
+    function logout() { if (confirm('Logout?')) { localStorage.clear(); window.location.href = 'login.html'; } }
+  </script>
+</body>
+
+</html>

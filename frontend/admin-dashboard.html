@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaPay Bank — Admin Dashboard</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="dashboard-page">
+
+  <div class="dash-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sb-logo">🏦 <span>NovaPay</span><br /><small>Admin Panel</small></div>
+      <ul class="sb-nav">
+        <li class="active" onclick="showAdminSection('dashboard')">⊞ Dashboard</li>
+        <li onclick="showAdminSection('customers')">👥 Customers</li>
+        <li onclick="showAdminSection('transactions')">⇄ Transactions</li>
+        <li onclick="showAdminSection('reports')">📊 Reports</li>
+      </ul>
+      <button class="sb-logout" onclick="logout()">🔒 Logout</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dash-main">
+      <div class="dash-header">
+        <h1 class="admin-page-title">Admin Dashboard</h1>
+        <div class="dh-right">
+          <span style="color:var(--text-muted);font-size:14px">Welcome, <strong
+              style="color:var(--gold)">Admin</strong></span>
+          <div class="dh-user" style="background:#c9a84c;color:#000">AD</div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD SECTION -->
+      <div id="adm-dashboard" class="dash-section active">
+        <!-- Stats cards (matching Admin.png) -->
+        <div class="admin-stats-grid">
+          <div class="adm-stat-card">
+            <div class="adm-stat-num" id="statCustomers">0</div>
+            <div class="adm-stat-lbl">TOTAL CUSTOMERS</div>
+          </div>
+          <div class="adm-stat-card">
+            <div class="adm-stat-num" id="statAccounts">0</div>
+            <div class="adm-stat-lbl">ACTIVE ACCOUNTS</div>
+          </div>
+          <div class="adm-stat-card">
+            <div class="adm-stat-num" id="statTxns">0</div>
+            <div class="adm-stat-lbl">TOTAL TRANSACTIONS</div>
+          </div>
+          <div class="adm-stat-card">
+            <div class="adm-stat-num" id="statVolume">₹0</div>
+            <div class="adm-stat-lbl">TRANSACTION VOLUME</div>
+          </div>
+        </div>
+
+        <!-- Customers Database (matching Admin.png) -->
+        <div class="section-box">
+          <div class="sb-header">
+            <h3>👥 Customers Database</h3>
+            <input type="text" class="fi" placeholder="Search by name, email, or phone..." id="custSearch"
+              oninput="filterCustomers()" style="max-width:320px" />
+          </div>
+          <div id="custLoading" style="text-align:center;padding:40px 0;color:var(--text-muted)">
+            <div class="spin"></div>
+            <div style="margin-top:12px">Loading customers...</div>
+          </div>
+          <div id="custTableWrap" style="display:none">
+            <table class="txn-table" id="custTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Account Type</th>
+                  <th>Balance</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="custBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUSTOMERS SECTION -->
+      <div id="adm-customers" class="dash-section">
+        <div class="section-box">
+          <div class="sb-header">
+            <h3>👥 All Customers</h3>
+          </div>
+          <table class="txn-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Joined</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="allCustBody">
+              <tr>
+                <td>1</td>
+                <td>Arjun Sharma</td>
+                <td>arjun@email.com</td>
+                <td><span class="badge cr-badge">Customer</span></td>
+                <td>01 Jan 2026</td>
+                <td><button class="btn-sm" onclick="freezeAcc(1)">Freeze</button></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Priya Patel</td>
+                <td>priya@email.com</td>
+                <td><span class="badge cr-badge">Customer</span></td>
+                <td>15 Feb 2026</td>
+                <td><button class="btn-sm" onclick="freezeAcc(2)">Freeze</button></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Rahul Singh</td>
+                <td>rahul@email.com</td>
+                <td><span class="badge cr-badge">Customer</span></td>
+                <td>20 Mar 2026</td>
+                <td><button class="btn-sm" onclick="freezeAcc(3)">Freeze</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TRANSACTIONS SECTION -->
+      <div id="adm-transactions" class="dash-section">
+        <div class="section-box">
+          <div class="sb-header">
+            <h3>⇄ All Transactions</h3>
+          </div>
+          <table class="txn-table">
+            <thead>
+              <tr>
+                <th>Ref No.</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Amount</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>NOVA0001</td>
+                <td>System</td>
+                <td>ACC 4721</td>
+                <td class="cr-amt">+₹45,000</td>
+                <td><span class="badge cr-badge">Credit</span></td>
+                <td>31 Mar 2026</td>
+                <td><span class="status-badge success">Success</span></td>
+              </tr>
+              <tr>
+                <td>NOVA0002</td>
+                <td>ACC 4721</td>
+                <td>ACC 3344</td>
+                <td class="db-amt">-₹12,000</td>
+                <td><span class="badge db-badge">Transfer</span></td>
+                <td>30 Mar 2026</td>
+                <td><span class="status-badge success">Success</span></td>
+              </tr>
+              <tr>
+                <td>NOVA0003</td>
+                <td>ACC 4721</td>
+                <td>Bill Pay</td>
+                <td class="db-amt">-₹1,450</td>
+                <td><span class="badge db-badge">Bill</span></td>
+                <td>28 Mar 2026</td>
+                <td><span class="status-badge success">Success</span></td>
+              </tr>
+              <tr>
+                <td>NOVA0004</td>
+                <td>External</td>
+                <td>ACC 4721</td>
+                <td class="cr-amt">+₹5,000</td>
+                <td><span class="badge cr-badge">Credit</span></td>
+                <td>27 Mar 2026</td>
+                <td><span class="status-badge success">Success</span></td>
+              </tr>
+              <tr>
+                <td>NOVA0005</td>
+                <td>ACC 4721</td>
+                <td>Recharge</td>
+                <td class="db-amt">-₹299</td>
+                <td><span class="badge db-badge">Bill</span></td>
+                <td>25 Mar 2026</td>
+                <td><span class="status-badge success">Success</span></td>
+              </tr>
+              <tr>
+                <td>NOVA0006</td>
+                <td>ACC 4721</td>
+                <td>Internet</td>
+                <td class="db-amt">-₹800</td>
+                <td><span class="badge db-badge">Bill</span></td>
+                <td>24 Mar 2026</td>
+                <td><span class="status-badge failed">Failed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REPORTS SECTION -->
+      <div id="adm-reports" class="dash-section">
+        <div class="section-box">
+          <div class="sb-header">
+            <h3>📊 Bank Reports</h3>
+          </div>
+          <div class="reports-stats">
+            <div class="rs-card">
+              <div class="rs-label">Total Deposits</div>
+              <div class="rs-val cr-amt">+₹2,40,00,000</div>
+            </div>
+            <div class="rs-card">
+              <div class="rs-label">Total Withdrawals</div>
+              <div class="rs-val db-amt">-₹45,00,000</div>
+            </div>
+            <div class="rs-card">
+              <div class="rs-label">Active Users Today</div>
+              <div class="rs-val">1,842</div>
+            </div>
+            <div class="rs-card">
+              <div class="rs-label">Failed Transactions</div>
+              <div class="rs-val db-amt">23</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+  <script>
+    // Check admin access
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    if (user.role !== 'admin') {
+      window.location.href = 'login.html';
+    }
+
+    // Load stats with animation
+    window.addEventListener('load', () => {
+      fetch('/api/admin/stats', {
+        headers: { 'Authorization': 'Bearer ' + (token || '') }
+      })
+        .then(r => r.json())
+        .then(data => {
+          if (data.success) {
+            animNum('statCustomers', data.stats.users);
+            animNum('statAccounts', data.stats.accounts);
+            animNum('statTxns', data.stats.transactions);
+            document.getElementById('statVolume').textContent = '₹' + (data.stats.volume || 0).toLocaleString();
+          } else {
+            loadDemoStats();
+          }
+        })
+        .catch(() => loadDemoStats());
+
+      loadCustomers();
+    });
+
+    function loadDemoStats() {
+      animNum('statCustomers', 18420);
+      animNum('statAccounts', 22100);
+      animNum('statTxns', 240000);
+      document.getElementById('statVolume').textContent = '₹2.4M';
+    }
+
+    function animNum(id, target) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      let start = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        start = Math.min(start + step, target);
+        el.textContent = Math.floor(start).toLocaleString();
+        if (start >= target) clearInterval(timer);
+      }, 20);
+    }
+
+    function loadCustomers() {
+      fetch('/api/admin/customers', {
+        headers: { 'Authorization': 'Bearer ' + (token || '') }
+      })
+        .then(r => r.json())
+        .then(data => {
+          if (data.success && Array.isArray(data.customers) && data.customers.length > 0) {
+            allCustomers = data.customers;
+            renderCustomers(data.customers);
+          } else {
+            // Fallback to demo data if no customers or error
+            showToast('Could not load customers. Showing demo data.', 'error');
+            const demo = [
+              { id: 1, name: 'Arjun Sharma', email: 'arjun@email.com', phone: '9876543210', account_type: 'Savings', balance: 98500, status: 'active' },
+              { id: 2, name: 'Priya Patel', email: 'priya@email.com', phone: '9123456789', account_type: 'Current', balance: 45200, status: 'active' },
+              { id: 3, name: 'Rahul Singh', email: 'rahul@email.com', phone: '9012345678', account_type: 'Savings', balance: 12800, status: 'pending' }
+            ];
+            allCustomers = demo;
+            renderCustomers(demo);
+          }
+          document.getElementById('custLoading').style.display = 'none';
+          document.getElementById('custTableWrap').style.display = 'block';
+        })
+        .catch(() => {
+          showToast('Could not load customers. Showing demo data.', 'error');
+          const demo = [
+            { id: 1, name: 'Arjun Sharma', email: 'arjun@email.com', phone: '9876543210', account_type: 'Savings', balance: 98500, status: 'active' },
+            { id: 2, name: 'Priya Patel', email: 'priya@email.com', phone: '9123456789', account_type: 'Current', balance: 45200, status: 'active' },
+            { id: 3, name: 'Rahul Singh', email: 'rahul@email.com', phone: '9012345678', account_type: 'Savings', balance: 12800, status: 'pending' }
+          ];
+          allCustomers = demo;
+          renderCustomers(demo);
+          document.getElementById('custLoading').style.display = 'none';
+          document.getElementById('custTableWrap').style.display = 'block';
+        });
+    }
+
+    let allCustomers = [];
+    function renderCustomers(list) {
+      document.getElementById('custBody').innerHTML = list.map(c => `
+    <tr>
+      <td>${c.id}</td><td>${c.name}</td><td>${c.email}</td>
+      <td>${c.phone}</td><td>${c.account_type || c.type || ''}</td><td class="cr-amt">₹${Number(c.balance).toLocaleString()}</td>
+      <td><span class="status-badge ${c.status === 'active' || c.status === 'Active' ? 'success' : 'pending'}">${c.status.charAt(0).toUpperCase() + c.status.slice(1)}</span></td>
+      <td><button class="btn-sm" onclick="freezeAcc(${c.id})">Freeze</button></td>
+    </tr>`).join('');
+    }
+    function filterCustomers() {
+      const q = document.getElementById('custSearch').value.toLowerCase();
+      renderCustomers(allCustomers.filter(c => c.name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q) || c.phone.includes(q)));
+    }
+    function freezeAcc(id) {
+      if (confirm('Freeze account #' + id + '?')) showToast('Account #' + id + ' frozen successfully', 'success');
+    }
+    function showAdminSection(id) {
+      document.querySelectorAll('.dash-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.sb-nav li').forEach(l => l.classList.remove('active'));
+      document.getElementById('adm-' + id).classList.add('active');
+    }
+    function logout() { if (confirm('Logout?')) { localStorage.clear(); window.location.href = 'login.html'; } }
+  </script>
+</body>
+
+</html>

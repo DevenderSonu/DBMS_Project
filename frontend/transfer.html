@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaPay Bank — Fund Transfer</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="inner-page">
+
+  <nav class="sub-nav">
+    <div class="nav-inner">
+      <div class="nav-logo"><span class="logo-icon">🏦</span><span class="logo-text">NovaPay Bank</span></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-body">
+    <div class="container">
+
+      <!-- TRANSFER HEADER SECTION -->
+      <div class="transfer-header-section">
+        <div class="sec-tag transfer-tag">TRANSFER MONEY</div>
+        <h1 class="transfer-main-title">Send money<br />in seconds</h1>
+      </div>
+
+      <!-- TRANSFER STEPS VISUAL (step images) -->
+      <div class="transfer-steps-banner">
+        <h2 class="sec-title" style="text-align:center;margin-bottom:32px">How Fund Transfer Works</h2>
+        <div class="steps-visual">
+          <div class="sv-item"><img src="images/bank_counter.jpeg" alt="Step 1" />
+            <div class="sv-label">Login to Account</div>
+          </div>
+          <div class="sv-arrow">→</div>
+          <div class="sv-item"><img src="images/new_card.jpeg" alt="Step 2" />
+            <div class="sv-label">Enter Details</div>
+          </div>
+          <div class="sv-arrow">→</div>
+          <div class="sv-item"><img src="images/calling.jpeg" alt="Step 3" />
+            <div class="sv-label">Verify OTP</div>
+          </div>
+          <div class="sv-arrow">→</div>
+          <div class="sv-item"><img src="images/transfer.jpeg" alt="Step 4" />
+            <div class="sv-label">Transfer Done</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="transfer-page-inner">
+        <!-- LEFT: Transfer Form -->
+        <div class="transfer-form-col">
+          <div class="form-card">
+            <div class="form-card-header">
+              <span class="fc-icon">⇄</span>
+              <h3>Fund Transfer</h3>
+            </div>
+
+            <!-- Account Balance Display -->
+            <div class="bal-display">
+              <div class="bd-label">Available Balance</div>
+              <div class="bd-amount" id="availableBalance">--</div>
+              <div class="bd-acc" id="fromAccInfo">--</div>
+            </div>
+
+            <div class="fg"><label>FROM ACCOUNT</label>
+              <select class="fi" id="fromAcc"></select>
+            </div>
+            <div class="fg"><label>TO ACCOUNT NUMBER</label><input type="text" class="fi" id="toAcc"
+                placeholder="Enter 10-digit account no." maxlength="10" /></div>
+            <div class="fg"><label>IFSC CODE</label><input type="text" class="fi" id="ifscCode"
+                placeholder="e.g. NOVA0001234" /></div>
+            <div class="fg"><label>AMOUNT (₹)</label><input type="number" class="fi" id="txnAmt" placeholder="0.00"
+                min="1" /></div>
+            <div class="fg"><label>REMARKS (OPTIONAL)</label><input type="text" class="fi" id="txnRemark"
+                placeholder="e.g. Rent payment" /></div>
+            <div class="fg"><label>TRANSACTION PIN</label><input type="password" class="fi" id="txnPin"
+                placeholder="Enter 4-digit PIN" maxlength="4" /></div>
+            <button class="btn-primary btn-full" onclick="initiateTransfer()">Send Money →</button>
+            <div class="otp-note">🔒 OTP will be sent to your registered email</div>
+
+            <!-- Image from step5/transfer image -->
+            <img src="images/transfer.jpeg" alt="Transfer" class="transfer-bottom-img" />
+          </div>
+        </div>
+
+        <!-- RIGHT: Recent Transactions Table -->
+        <div class="txn-table-col">
+          <div class="form-card">
+            <div class="form-card-header">
+              <span class="fc-icon">📋</span>
+              <h3>Transaction History</h3>
+            </div>
+            <div class="txn-filter">
+              <input type="text" class="fi" placeholder="Search by name or reference..." id="txnSearch"
+                oninput="filterTxns()" />
+            </div>
+            <div class="txn-table-wrap">
+              <table class="txn-table" id="txnTable">
+                <thead>
+                  <tr>
+                    <th>Ref No.</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="txnBody">
+                  <tr>
+                    <td>NOVA0001</td>
+                    <td>Salary Credit</td>
+                    <td>31 Mar 2026</td>
+                    <td><span class="badge cr-badge">Credit</span></td>
+                    <td class="cr-amt">+₹45,000</td>
+                    <td><span class="status-badge success">Success</span></td>
+                  </tr>
+                  <tr>
+                    <td>NOVA0002</td>
+                    <td>Rent Transfer</td>
+                    <td>30 Mar 2026</td>
+                    <td><span class="badge db-badge">Debit</span></td>
+                    <td class="db-amt">-₹12,000</td>
+                    <td><span class="status-badge success">Success</span></td>
+                  </tr>
+                  <tr>
+                    <td>NOVA0003</td>
+                    <td>Electricity Bill</td>
+                    <td>28 Mar 2026</td>
+                    <td><span class="badge db-badge">Debit</span></td>
+                    <td class="db-amt">-₹1,450</td>
+                    <td><span class="status-badge success">Success</span></td>
+                  </tr>
+                  <tr>
+                    <td>NOVA0004</td>
+                    <td>UPI Received</td>
+                    <td>27 Mar 2026</td>
+                    <td><span class="badge cr-badge">Credit</span></td>
+                    <td class="cr-amt">+₹5,000</td>
+                    <td><span class="status-badge success">Success</span></td>
+                  </tr>
+                  <tr>
+                    <td>NOVA0005</td>
+                    <td>Mobile Recharge</td>
+                    <td>25 Mar 2026</td>
+                    <td><span class="badge db-badge">Debit</span></td>
+                    <td class="db-amt">-₹299</td>
+                    <td><span class="status-badge success">Success</span></td>
+                  </tr>
+                  <tr>
+                    <td>NOVA0006</td>
+                    <td>Internet Banking</td>
+                    <td>24 Mar 2026</td>
+                    <td><span class="badge db-badge">Debit</span></td>
+                    <td class="db-amt">-₹800</td>
+                    <td><span class="status-badge failed">Failed</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+
+</html>
